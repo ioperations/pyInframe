@@ -1,0 +1,13 @@
+<config>
+  <file id="log"
+        path="$$log_dir$$/app.log"
+        exists="true"
+        hash="sha256"
+        expected="$$expected_hash$$"
+        content_regex="^ERROR\s+\d+$"/>
+
+  <process id="echo" program="/bin/echo">
+    <arg value="ACK:42"/>
+    <expect regex="ACK:\d+"/>
+  </process>
+</config>

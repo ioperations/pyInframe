@@ -1,0 +1,11 @@
+build/
+dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+.DS_Store
+/__cmake_systeminformation
+**/cmake_*
+/compile_commands.json

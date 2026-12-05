@@ -1,0 +1,22 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=3.0"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "pyinframe"
+version = "0.1.0"
+description = "Python-declared XML configuration with a native C++ engine"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+build-dir = "build/{wheel_tag}"
+wheel.packages = ["python/pyinframe"]
+cmake.args = ["-DPYINFRAME_BUILD_TESTS=OFF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
