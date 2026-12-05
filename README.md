@@ -399,6 +399,13 @@ cmake -S . -B build/clean -G Ninja \
 CI is defined in `.github/workflows/ci.yml`: it builds wheels and runs pytest on
 Ubuntu/macOS, and runs the native ctest suite.
 
+### VS Code
+
+Install the Pyrefly (`meta.pyrefly`) and Python (`ms-python.python`)
+extensions. `.vscode/settings.json` enables Pyrefly with `pyrefly.toml` and
+pytest discovery. `.vscode/launch.json` provides "Pytest: all tests" and
+"Pytest: current file" debug configurations.
+
 ## Project layout
 
 - `python/pyinframe/` — Python template renderer, globals collection, and API.

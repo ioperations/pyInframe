@@ -1,0 +1,11 @@
+{
+    "python.pyrefly.typeCheckingMode": "default",
+    "python.pyrefly.configPath": "${workspaceFolder}/pyrefly.toml",
+    "python.testing.cwd": "${workspaceFolder}",
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true,
+    "python-envs.defaultEnvManager": "ms-python.python:system"
+}

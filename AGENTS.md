@@ -30,6 +30,7 @@ Toolchain: C++17, CMake, scikit-build-core, pybind11, pugixml, RE2 + Abseil, dig
 - Native build + ctest: `cmake -S . -B build/native -G Ninja -DPYINFRAME_BUILD_TESTS=ON -Dpybind11_DIR="$(python3 -m pybind11 --cmakedir)" && cmake --build build/native && ctest --test-dir build/native --output-on-failure`
 - Example: `python3 examples/basic.py`
 - CI: `.github/workflows/ci.yml` builds wheels and runs pytest on Ubuntu/macOS, plus native ctest.
+- VS Code: `pyrefly.toml` + `.vscode/settings.json` configure Pyrefly; `.vscode/launch.json` debugs pytest.
 
 ## Gotchas
 - First CMake configure downloads dependencies from GitHub; network access is required. Pinned versions: Abseil `20250814.2`, RE2 `2025-11-05`, pugixml `v1.16`, digestpp commit `4beae75`; pybind11 `v3.1.0` is fetched only if not already found.
@@ -41,3 +42,4 @@ Toolchain: C++17, CMake, scikit-build-core, pybind11, pugixml, RE2 + Abseil, dig
 - `run(config, globals)` auto-collects caller globals when the mapping is omitted. Inside a function pass `locals()`; at module scope pass `globals()`.
 - `whole` file-regex mode requires `max_bytes`; `lines` mode is the default. Process argv must use `<arg>` or a `command` string, never a Python list.
 - RE2 Perl classes are ASCII-oriented; use `\p{...}` for Unicode. Python `re` Unicode semantics and `$` behavior differ, so do not assume byte-for-byte compatibility.
+- Pyrefly cannot see the native `_pyinframe` extension; `pyrefly.toml` uses `replace-imports-with-any` for it. Add a `.pyi` stub for typed native APIs.

@@ -1,0 +1,13 @@
+project-includes = ["python", "tests", "examples"]
+project-excludes = [
+  "build/**",
+  "dist/**",
+  "cmake_build/**",
+  ".venv/**",
+  ".cache/**",
+  ".ccls-cache/**",
+  "**/__pycache__/**",
+]
+search-path = ["python"]
+replace-imports-with-any = ["pyinframe._pyinframe"]
+use-ignore-files = true
