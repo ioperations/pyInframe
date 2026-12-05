@@ -6,6 +6,7 @@ build-backend = "scikit_build_core.build"
 name = "pyinframe"
 version = "0.1.0"
 description = "Python-declared XML configuration with a native C++ engine"
+readme = "README.md"
 requires-python = ">=3.9"
 dependencies = []
 
