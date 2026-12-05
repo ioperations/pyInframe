@@ -455,11 +455,11 @@ int parse_duration_ms(const std::string& value) {
   if (errno != 0 || end == text.c_str() || *end != '\0' || parsed < 0) {
     throw ConfigError("invalid duration: " + value);
   }
-  const long long result = parsed * multiplier;
-  if (result > 2147483647LL) {
+  // Guard before multiplying: parsed can be up to LLONG_MAX.
+  if (parsed > 2147483647LL / multiplier) {
     throw ConfigError("duration is too large: " + value);
   }
-  return static_cast<int>(result);
+  return static_cast<int>(parsed * multiplier);
 }
 
 Config parse_config(const std::string& xml, const TokenMap& tokens) {

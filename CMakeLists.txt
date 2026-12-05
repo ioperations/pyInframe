@@ -103,7 +103,15 @@ install(TARGETS _pyinframe
 option(PYINFRAME_BUILD_TESTS "Build native tests" OFF)
 if(PYINFRAME_BUILD_TESTS)
   enable_testing()
-  add_executable(pyinframe_native_tests tests/cpp/test_core.cpp)
+  add_executable(pyinframe_native_tests
+    tests/cpp/test_main.cpp
+    tests/cpp/test_core.cpp
+    tests/cpp/test_config.cpp
+    tests/cpp/test_file_checker.cpp
+    tests/cpp/test_ipc.cpp
+    tests/cpp/test_engine.cpp
+  )
+  target_include_directories(pyinframe_native_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests/cpp)
   target_link_libraries(pyinframe_native_tests PRIVATE pyinframe_core)
   add_test(NAME pyinframe_native_tests COMMAND pyinframe_native_tests)
 endif()

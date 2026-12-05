@@ -24,7 +24,6 @@ re2::RE2::Options make_options(int python_flags) {
   options.set_log_errors(false);
   options.set_max_mem(8 * 1024 * 1024);
   options.set_case_sensitive((python_flags & kReIgnoreCase) == 0);
-  options.set_one_line((python_flags & kReMultiline) == 0);
   options.set_dot_nl((python_flags & kReDotAll) != 0);
   return options;
 }
@@ -33,7 +32,11 @@ re2::RE2::Options make_options(int python_flags) {
 
 RegexMatcher::RegexMatcher(const std::string& pattern, int python_flags)
     : pattern_(pattern) {
-  re_ = std::make_unique<re2::RE2>(pattern, make_options(python_flags));
+  // RE2 always compiles with LikePerl semantics, whose OneLine flag cannot be
+  // cleared via Options::set_one_line (it only re-adds the flag). The only
+  // supported way to get Python re.MULTILINE anchors is an inline (?m) group.
+  std::string effective = (python_flags & kReMultiline) ? "(?m)" + pattern : pattern;
+  re_ = std::make_unique<re2::RE2>(effective, make_options(python_flags));
   if (!re_->ok()) {
     std::string message = "invalid RE2 pattern '" + pattern + "': " + re_->error();
     if (!re_->error_arg().empty()) {
